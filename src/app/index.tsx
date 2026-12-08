@@ -284,6 +284,14 @@ export default function HomeScreen() {
           const tareasRemotas = await obtenerTareasServidor(tokenGuardado);
 
           console.log("Tareas recibidas desde Laravel:", tareasRemotas.length);
+          console.log(
+            "Fotografías recibidas:",
+            tareasRemotas.map((t) => ({
+              id: t.id,
+              image_path: t.image_path,
+              image_url: t.image_url,
+            })),
+          );
 
           // Reintentar eliminaciones pendientes.
           const eliminadasGuardadas =
@@ -317,26 +325,38 @@ export default function HomeScreen() {
 
           const tareasActualizadas: Tarea[] = [];
 
-          // Enviar tareas locales pendientes o actualizar las existentes.
+          // Sincronizar las tareas que ya existen en Laravel
+          // y enviar las tareas nuevas que todavía están pendientes.
           for (const tarea of tareasLocales) {
             if (tarea.serverId != null) {
-              try {
-                await actualizarTareaServidor(
-                  tarea.serverId,
-                  {
-                    titulo: tarea.titulo,
-                    descripcion: tarea.descripcion,
-                    completada: tarea.completada,
-                    ubicacion: tarea.ubicacion ?? null,
-                  },
-                  tokenGuardado,
-                );
-              } catch (error) {
-                console.warn("No se pudo actualizar la tarea:", error);
+              const tareaRemota = tareasRemotas.find(
+                (remota) => remota.id === tarea.serverId,
+              );
+
+              // Si ya no existe en Laravel, no conservar la copia local.
+              if (!tareaRemota) {
+                continue;
               }
 
-              tareasActualizadas.push(tarea);
+              // Actualizar la copia local con los datos del servidor.
+              tareasActualizadas.push({
+                ...tarea,
+                serverId: tareaRemota.id,
+                titulo: tareaRemota.title,
+                descripcion: tareaRemota.description ?? "",
+                completada: tareaRemota.completed,
+                imagenUri: tareaRemota.image_url,
+                ubicacion:
+                  tareaRemota.latitude !== null &&
+                  tareaRemota.longitude !== null
+                    ? {
+                        latitude: Number(tareaRemota.latitude),
+                        longitude: Number(tareaRemota.longitude),
+                      }
+                    : null,
+              });
             } else {
+              // Las tareas nuevas siguen enviándose a Laravel.
               try {
                 const respuesta = await crearTareaServidor(
                   {
@@ -360,7 +380,7 @@ export default function HomeScreen() {
             }
           }
 
-          // Importar tareas que están en Laravel y no en el teléfono.
+          // Importar las tareas que están en Laravel y no en el teléfono.
           const tareasImportadas: Tarea[] = tareasRemotas
             .filter(
               (tarea) =>
@@ -374,7 +394,7 @@ export default function HomeScreen() {
               titulo: tarea.title,
               descripcion: tarea.description ?? "",
               completada: tarea.completed,
-              imagenUri: null,
+              imagenUri: tarea.image_url,
               ubicacion:
                 tarea.latitude !== null && tarea.longitude !== null
                   ? {

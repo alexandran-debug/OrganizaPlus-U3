@@ -1,4 +1,4 @@
-export const API_URL = "http://192.168.1.82:8000/api";
+export const API_URL = "http://192.168.1.114:8000/api";
 
 export async function apiRequest(
   endpoint: string,

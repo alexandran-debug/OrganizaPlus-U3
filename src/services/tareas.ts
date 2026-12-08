@@ -1,3 +1,4 @@
+import { File } from "expo-file-system";
 import { apiRequest } from "./api";
 
 // Estructura de una tarea recibida desde Laravel.
@@ -7,6 +8,7 @@ export type TareaServidor = {
   description: string | null;
   completed: boolean;
   image_path: string | null;
+  image_url: string | null;
   latitude: string | number | null;
   longitude: string | number | null;
 };
@@ -45,11 +47,8 @@ export async function crearTareaServidor(
       formData.append("longitude", String(tarea.ubicacion.longitude));
     }
 
-    formData.append("image", {
-      uri: tarea.imagenUri,
-      name: "fotografia.jpg",
-      type: "image/jpeg",
-    } as any);
+    const archivo = new File(tarea.imagenUri);
+    formData.append("image", archivo);
 
     return apiRequest(
       "/tasks",

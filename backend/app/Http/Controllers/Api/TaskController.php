@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class TaskController extends Controller
 {
@@ -13,9 +14,16 @@ class TaskController extends Controller
     public function index(Request $request)
     {
         $tareas = $request->user()
-            ->tasks()
-            ->latest()
-            ->get();
+    ->tasks()
+    ->latest()
+    ->get()
+    ->map(function ($tarea) {
+        $tarea->image_url = $tarea->image_path
+            ? url(Storage::url($tarea->image_path))
+            : null;
+
+        return $tarea;
+    });
 
         return response()->json([
             'message' => 'Tareas obtenidas correctamente.',

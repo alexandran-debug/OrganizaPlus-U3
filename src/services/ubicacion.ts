@@ -13,8 +13,18 @@ export async function obtenerUbicacion(): Promise<Ubicacion | null> {
       return null;
     }
 
+    const ultimaPosicion = await Location.getLastKnownPositionAsync();
+
+    if (ultimaPosicion) {
+      return {
+        latitude: ultimaPosicion.coords.latitude,
+        longitude: ultimaPosicion.coords.longitude,
+      };
+    }
+
     const posicion = await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.Balanced,
+      accuracy: Location.Accuracy.High,
+      timeInterval: 5000,
     });
 
     return {

@@ -25,6 +25,7 @@ describe("Pruebas de integración de tareas con Laravel", () => {
         description: "Repasar Laravel",
         completed: false,
         image_path: null,
+        image_url: null,
         latitude: null,
         longitude: null,
       },
@@ -108,6 +109,51 @@ describe("Pruebas de integración de tareas con Laravel", () => {
       "/tasks/5",
       { method: "DELETE" },
       "token123",
+    );
+  });
+
+  test("Gestiona errores al obtener tareas", async () => {
+    apiMock.mockRejectedValue(new Error("Error del servidor"));
+
+    await expect(obtenerTareasServidor("token123")).rejects.toThrow(
+      "Error del servidor",
+    );
+  });
+
+  test("Gestiona errores al crear una tarea", async () => {
+    apiMock.mockRejectedValue(new Error("No se pudo crear la tarea"));
+
+    await expect(
+      crearTareaServidor(
+        {
+          titulo: "Nueva tarea",
+          descripcion: "Descripción",
+          completada: false,
+        },
+        "token123",
+      ),
+    ).rejects.toThrow("No se pudo crear la tarea");
+  });
+
+  test("Gestiona errores al actualizar una tarea", async () => {
+    apiMock.mockRejectedValue(new Error("No se pudo actualizar la tarea"));
+
+    await expect(
+      actualizarTareaServidor(
+        5,
+        {
+          titulo: "Tarea modificada",
+        },
+        "token123",
+      ),
+    ).rejects.toThrow("No se pudo actualizar la tarea");
+  });
+
+  test("Gestiona errores al eliminar una tarea", async () => {
+    apiMock.mockRejectedValue(new Error("No se pudo eliminar la tarea"));
+
+    await expect(eliminarTareaServidor(5, "token123")).rejects.toThrow(
+      "No se pudo eliminar la tarea",
     );
   });
 });
