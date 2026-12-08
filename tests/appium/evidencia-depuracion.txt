@@ -1,0 +1,32 @@
+﻿INFORME DE DEPURACION - ORGANIZAPLUS
+======================================
+
+Dispositivo: Medium Phone - Android API 37
+Herramienta: Android Debug Bridge (ADB) - Logcat
+Proceso revisado: Expo Go (PID 3537)
+Muestra: ultimas 1000 lineas del registro disponible
+
+1. REVISION DE ERRORES
+----------------------
+No se encontraron coincidencias de errores JavaScript ni excepciones fatales en la muestra revisada.
+
+2. ADVERTENCIAS DE RENDIMIENTO
+------------------------------
+Se encontraron advertencias de rendimiento:
+12-08 14:48:12.782  3537  3537 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-08 14:48:37.285  3537  5978 I HWUI    : Davey! duration=701ms; Flags=0, FrameTimelineVsyncId=331678, IntendedVsync=3535060681228, Vsync=3535060681228, InputEventId=0, HandleInputStart=3535062682200, AnimationStart=3535062742800, PerformTraversalsStart=3535518806800, DrawStart=3535519070900, FrameDeadline=3535094014560, FrameStartTime=3535062633700, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=3535060681228, SyncQueued=3535714531600, SyncStart=3535714687200, IssueDrawCommandsStart=3535715407900, SwapBuffers=3535741508800, FrameCompleted=3535762518800, DequeueBufferDuration=66500, QueueBufferDuration=657800, GpuCompleted=3535762518800, SwapBuffersCompleted=3535747196800, DisplayPresentTime=19282096761602048, CommandSubmissionCompleted=3535741508800, 
+12-08 14:50:13.146  3537  5978 I HWUI    : Davey! duration=1578ms; Flags=0, FrameTimelineVsyncId=372305, IntendedVsync=3629994010764, Vsync=3630010677429, InputEventId=0, HandleInputStart=3630021801600, AnimationStart=3630021970500, PerformTraversalsStart=3630022114800, DrawStart=3631534336300, FrameDeadline=3630044010762, FrameStartTime=3630021581900, FrameInterval=16666665, WorkloadTarget=16666666, AnimationTime=3630010677429, SyncQueued=3631534622400, SyncStart=3631558590100, IssueDrawCommandsStart=3631558669300, SwapBuffers=3631567292700, FrameCompleted=3631596129000, DequeueBufferDuration=61800, QueueBufferDuration=694600, GpuCompleted=3631596129000, SwapBuffersCompleted=3631591667600, DisplayPresentTime=3345455920991923809, CommandSubmissionCompleted=3631567292700, 
+12-08 14:50:37.707  3537  7043 I HWUI    : Davey! duration=724ms; Flags=0, FrameTimelineVsyncId=377048, IntendedVsync=3655327343084, Vsync=3655694009736, InputEventId=0, HandleInputStart=3655714626400, AnimationStart=3655714697400, PerformTraversalsStart=3655863019300, DrawStart=3656014654400, FrameDeadline=3655494009744, FrameStartTime=3655704999700, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=3655694009736, SyncQueued=3656021310400, SyncStart=3656059767100, IssueDrawCommandsStart=3656060008800, SwapBuffers=3656082031900, FrameCompleted=3656090578200, DequeueBufferDuration=77400, QueueBufferDuration=574600, GpuCompleted=3656090578200, SwapBuffersCompleted=3656083805000, DisplayPresentTime=7367172587285541477, CommandSubmissionCompleted=3656082031900, 
+12-08 14:50:43.153  3537  5978 I HWUI    : Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=378174, IntendedVsync=3660810676198, Vsync=3661227342823, InputEventId=0, HandleInputStart=3661443448100, AnimationStart=3661444530100, PerformTraversalsStart=3661517111800, DrawStart=3661517280900, FrameDeadline=3661360676176, FrameStartTime=3661240529800, FrameInterval=16666665, WorkloadTarget=16666666, AnimationTime=3661227342823, SyncQueued=3661518897400, SyncStart=3661522676800, IssueDrawCommandsStart=3661522933400, SwapBuffers=3661534686800, FrameCompleted=3661614754300, DequeueBufferDuration=58300, QueueBufferDuration=392600, GpuCompleted=3661614754300, SwapBuffersCompleted=3661602946500, DisplayPresentTime=7953764260095540581, CommandSubmissionCompleted=3661534686800, 
+12-08 16:06:28.815  3537  3537 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-08 16:06:38.251  3537  6171 I HWUI    : Davey! duration=872ms; Flags=1, FrameTimelineVsyncId=2267860, IntendedVsync=8215760494000, Vsync=8215760494000, InputEventId=407890996, HandleInputStart=8215762748700, AnimationStart=8215762872400, PerformTraversalsStart=8215763043700, DrawStart=8215898602200, FrameDeadline=8215777160666, FrameStartTime=8215762527200, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=8215760494000, SyncQueued=8216363172900, SyncStart=8216374354800, IssueDrawCommandsStart=8216381345300, SwapBuffers=8216625986000, FrameCompleted=8216644497200, DequeueBufferDuration=94000, QueueBufferDuration=9050000, GpuCompleted=8216644125300, SwapBuffersCompleted=8216644497200, DisplayPresentTime=0, CommandSubmissionCompleted=8216625986000, 
+12-08 16:06:38.906  3537  3537 W Activity: Slow operation Fragment dispatchResume since onResume, duration=704
+12-08 16:06:38.914  3537  3537 W Activity: Slow operation onPostResume since onResume, duration=712
+12-08 16:06:38.916  3537  3537 W Activity: Slow operation dispatchActivityPostResumed since onResume, duration=714
+
+3. CONCLUSION
+-------------
+La revision no encontro excepciones fatales ni errores JavaScript
+coincidentes con los filtros utilizados en la muestra.
+Las advertencias de rendimiento se registran como observaciones
+y no se consideran por si solas fallos confirmados.

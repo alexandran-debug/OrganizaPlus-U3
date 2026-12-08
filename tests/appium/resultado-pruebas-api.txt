@@ -1,0 +1,46 @@
+﻿EVIDENCIA DE PRUEBAS API - ORGANIZAPLUS
+Fecha: 08-12-2026
+
+1. ACCESO SIN AUTENTICACION
+Endpoint: GET /api/tasks
+Resultado: HTTP 401
+Estado: APROBADO
+Observacion: El servidor rechaza solicitudes sin token.
+
+2. CREDENCIALES INCORRECTAS
+Endpoint: POST /api/login
+Resultado: HTTP 422
+Estado: APROBADO
+Observacion: El servidor rechaza credenciales incorrectas.
+
+3. INICIO DE SESION VALIDO
+Endpoint: POST /api/login
+Usuario de prueba: eva3@pruebas.test
+Resultado: Inicio de sesion exitoso y token recibido.
+Estado: APROBADO
+
+4. CONSULTA AUTENTICADA
+Endpoint: GET /api/tasks
+Resultado: HTTP 200 y 29 tareas recibidas.
+Estado: APROBADO
+Observacion: La API permite consultar tareas con token valido.
+
+5. CIERRE DE SESION
+Endpoint: POST /api/logout
+Resultado: Sesion cerrada correctamente.
+Estado: APROBADO
+
+6. REUTILIZACION DE TOKEN INVALIDADO
+Endpoint: GET /api/tasks
+Resultado: HTTP 401
+Estado: APROBADO
+Observacion: El servidor rechaza el token despues del cierre de sesion.
+
+CONCLUSION
+Las pruebas realizadas comprobaron el rechazo de solicitudes
+no autenticadas, la validacion de credenciales, el acceso
+mediante token y la invalidacion del token al cerrar sesion.
+
+Estas pruebas corresponden a verificaciones funcionales de API
+y autenticacion. No constituyen una auditoria completa ni una
+prueba de penetracion.
